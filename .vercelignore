@@ -1,0 +1,7 @@
+# kept on disk, not uploaded: editor settings and the images set aside
+.claude
+.vscode
+**/.claude
+**/.vscode
+demo-web/_unused
+_video-originals

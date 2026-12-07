@@ -1,0 +1,73 @@
+/* tooltip — the hover card, carried over from the portfolio's cursor-card.
+   Same box: paper, a two-pixel ink border, the offset shadow the buttons and
+   thumbnails wear, and a fade rather than a slide. Only the type is smaller,
+   because this panel sets its own copy at 11-12px and a 17px card would read
+   as a different application. */
+
+/* Placed by a transform on top/left 0 rather than by setting top and left: it
+   moves with every pointermove, and a transform is the one way to do that
+   without asking for layout each time.
+   Above everything, at the browser's top layer: the panel (10002, components.css),
+   the restore button (50), a page's own layers and a kit's overlay host (also the
+   top value; the card is made on each open, so it comes later in the page and
+   wins the tie). It is never under the thing it is describing. */
+.nsc-tipcard {
+  position: fixed;
+  z-index: 2147483647;
+  top: 0;
+  left: 0;
+  /* It follows the pointer, so it must never be under it: a card that takes
+     events would put itself between the pointer and the control being hovered
+     and flicker itself in and out. */
+  pointer-events: none;
+  /* A cap, not a width. Fixed-position boxes shrink to fit when their width is
+     auto, so a two-word tip gets a two-word box and only a long one wraps. */
+  max-width: min(20rem, 74vw);
+  padding: 8px 11px 9px;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 5px #00000033;
+  animation: tipcard-in .12s ease both;
+}
+
+/* Wider for a long one. The cap above is right for a sentence — a two-word
+   tip gets a two-word box — and wrong for anything with its own line breaks,
+   which wraps into a column too tall to show. */
+.nsc-tipcard.is-long { max-width: min(40rem, 86vw); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nsc-tipcard { animation: none; }
+}
+
+.nsc-tipcard .card-title {
+  margin: 0;
+  font-family: var(--ui-sans);
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: normal;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* The second line and everything after it, when a tip has one: the what-it-is
+   on top, the why underneath. Read in the moment it is under the pointer with
+   no second pass, so it gets the air the sans does not carry on its own. */
+/* A tip written across several lines keeps them: the summary is the rest of a
+   title attribute after its first line, and where that is a prompt or a list
+   the breaks are the shape of it. pre-wrap rather than pre-line, so an indent
+   that was put there on purpose survives too. */
+.nsc-tipcard .card-summary {
+  white-space: pre-wrap;
+  margin: 7px 0 0;
+  font-family: var(--ui-sans);
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: .012em;
+  word-spacing: .08em;
+  color: var(--muted);
+}
+
+@keyframes tipcard-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
