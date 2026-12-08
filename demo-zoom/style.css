@@ -1,13 +1,12 @@
 :root {
   --bg: #141311;
   --ink: #f6f3ec;
-  --muted: rgba(246, 243, 236, 0.62);
-  --faint: rgba(246, 243, 236, 0.24);
-  --paper: #f4f1ea;
-  --paper-ink: #1b1b1a;
-  --font: "Work Sans", ui-sans-serif, system-ui, sans-serif;
-  /* the menu, the tagline and the sheet */
+  /* every text but the wordmark: the menu, the tagline and the sheet */
   --font-mono: "Space Mono", ui-monospace, monospace;
+  /* white text over the pictures: a tight dark edge plus a soft glow, so it reads over any of them */
+  --halo: 0 0 2px rgba(0, 0, 0, 0.85), 0 1px 10px rgba(0, 0, 0, 0.6);
+  /* the shade's colour (the page's own dark), as r, g, b */
+  --shade-rgb: 20, 19, 17;
   --pad: clamp(1.1rem, 2.6vw, 2.5rem);
   --feather: 16%;
   /* the shade over the pictures: how dark each band is at its edge, and how far in it fades out */
@@ -35,8 +34,8 @@ body {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font);
-  font-weight: 300;
+  font-family: var(--font-mono);
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -67,7 +66,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   &.is-loading .stage { opacity: 0; }
 
-
   /* Every level is a full-screen picture scaled around the center, its edges feathered into the one around it. */
   .frame {
     position: absolute;
@@ -89,10 +87,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     z-index: 10;
     pointer-events: none;
     background:
-      linear-gradient(to bottom, rgba(20, 19, 17, var(--shade-top)), transparent var(--shade-top-reach)),
-      linear-gradient(to top, rgba(20, 19, 17, var(--shade-bottom)), transparent var(--shade-bottom-reach)),
-      linear-gradient(to right, rgba(20, 19, 17, var(--shade-left)), transparent var(--shade-left-reach)),
-      radial-gradient(ellipse at center, transparent var(--vignette-start), rgba(20, 19, 17, var(--vignette)));
+      linear-gradient(to bottom, rgba(var(--shade-rgb), var(--shade-top)), transparent var(--shade-top-reach)),
+      linear-gradient(to top, rgba(var(--shade-rgb), var(--shade-bottom)), transparent var(--shade-bottom-reach)),
+      linear-gradient(to right, rgba(var(--shade-rgb), var(--shade-left)), transparent var(--shade-left-reach)),
+      radial-gradient(ellipse at center, transparent var(--vignette-start), rgba(var(--shade-rgb), var(--vignette)));
   }
 
   /* ---------- header ---------- */
@@ -120,7 +118,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     font-weight: 400;
     letter-spacing: 0.07em;
     color: #fff;
-    text-shadow: 0 0 2px rgba(0, 0, 0, 0.85), 0 1px 10px rgba(0, 0, 0, 0.6);
+    text-shadow: var(--halo);
 
     .is-current { font-weight: 700; }
     span:not(.is-current):hover { text-decoration: underline 1px; text-underline-offset: 0.35em; }
@@ -148,7 +146,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     height: auto;
   }
 
-  /* set with the type kit */
+  /* IBM Plex Mono 700, its size and tracking tuned by eye */
   .wordmark {
     font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 25.5px;
@@ -163,7 +161,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     font-family: var(--font-mono);
     letter-spacing: 0.07em;
     color: #fff;
-    text-shadow: 0 0 2px rgba(0, 0, 0, 0.85), 0 1px 10px rgba(0, 0, 0, 0.6);
+    text-shadow: var(--halo);
   }
 
   .main-nav {
@@ -179,7 +177,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       position: relative;
       padding-bottom: 0.3rem;
       color: #fff;
-      text-shadow: 0 0 2px rgba(0, 0, 0, 0.85), 0 1px 10px rgba(0, 0, 0, 0.6);
+      text-shadow: var(--halo);
 
       &::after {
         content: "";
@@ -306,6 +304,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       line-height: 1.25;
     }
 
+    /* the small grey caps over every fact, credit and contact line */
+    .facts dt,
+    .credits dt,
+    .contact-list dt {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--paper-muted);
+    }
+
     /* the facts under the title: one row between a line above and the pictures */
     .facts {
       display: flex;
@@ -315,14 +323,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       padding-top: 1.25rem;
       border-top: 1px solid var(--paper-ink);
 
-      dt {
-        margin-bottom: 0.15rem;
-        font-size: 0.68rem;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--paper-muted);
-      }
-
+      dt { margin-bottom: 0.15rem; }
       dd { margin: 0; font-size: 0.95rem; line-height: 1.45; }
     }
 
@@ -348,14 +349,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       padding-top: 1.25rem;
       border-top: 1px solid var(--paper-ink);
 
-      dt {
-        margin-bottom: 0.3rem;
-        font-size: 0.68rem;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--paper-muted);
-      }
-
+      dt { margin-bottom: 0.3rem; }
       dd { margin: 0; font-size: 0.85rem; line-height: 1.6; }
     }
 
@@ -379,26 +373,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       display: grid;
       gap: 1.6rem;
 
-      dt {
-        font-size: 0.68rem;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--paper-muted);
-      }
-
       dd { margin: 0.3rem 0 0; font-size: 1.3rem; line-height: 1.4; }
     }
   }
 
-  @media (max-width: 640px) {
-    .sheet .close { right: 0.75rem; top: 0.75rem; }
-    .sheet .facts { flex-wrap: wrap; }
-    .sheet .content { padding: 5rem 1.25rem 3rem 2.5rem; }
-    .sheet .gallery { grid-template-columns: 1fr; }
-  }
-
   @media (max-width: 720px) {
     .tagline { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .sheet .close { right: 0.75rem; top: 0.75rem; }
+    .sheet .content { padding: 5rem 1.25rem 3rem 2.5rem; }
+    .sheet .gallery { grid-template-columns: 1fr; }
   }
 }
 

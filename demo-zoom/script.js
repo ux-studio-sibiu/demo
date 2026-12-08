@@ -78,6 +78,7 @@ function paint(frame, k) {
 /* ---------- state ---------- */
 // the page opens on About (Despre); from there the zoom goes on into the projects, wrapping round
 const START = Math.max(0, items.findIndex((li) => li.dataset.id === 'despre'));
+const PAGES = ['despre', 'contact']; // the levels that are not projects
 let zoom = START;
 let target = START;
 let jump = null;            // { from, to, start, duration } while the menu or the arrow keys are travelling
@@ -161,14 +162,10 @@ function goTo(i, open = false, pace = 1) {
   target = to;
 }
 
-// a tool over the page (order-tool.js) keeps its own wheel and keys
-const inTool = (e) => e.target instanceof Element && e.target.closest('.order-tool');
-
 // With the sheet open, the wheel anywhere on the screen scrolls the sheet (over the sheet it scrolls by itself).
 const inSheet = (e) => e.target instanceof Element && e.target.closest('.sheet');
 
 window.addEventListener('wheel', (e) => {
-  if (inTool(e)) return;
   const dy = e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY;
   if (sheet.open) {
     if (inSheet(e)) return;
@@ -198,7 +195,6 @@ root.addEventListener('touchmove', (e) => {
 root.addEventListener('touchend', () => { touchY = null; });
 
 window.addEventListener('keydown', (e) => {
-  if (inTool(e)) return;
   if (sheet.open) { if (e.key === 'Escape') sheet.close(); return; } // no modal, so Esc is ours to handle
   if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); goTo(wrap(shown + 1)); }
   if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); goTo(wrap(shown - 1)); }
@@ -206,7 +202,6 @@ window.addEventListener('keydown', (e) => {
 });
 
 // Proiecte's list: every level but About and Contact, numbered with a dot ("12. Casa Pleșcan").
-const PAGES = ['despre', 'contact'];
 const submenu = root.querySelector('.main-nav .submenu');
 function buildSubmenu() {
   submenu.replaceChildren();
@@ -233,7 +228,7 @@ document.fonts.ready.then(fitMenu);
 addEventListener('resize', fitMenu);
 
 // The menu, its dropdown and the brand jump to a level by its index, its data-id, or 'projects' (the first project).
-// One listener for all of them, so the list can be rebuilt (setOrder) without losing its clicks.
+// One listener for all of them (the brand, the menu and the list script.js builds).
 root.addEventListener('click', (e) => {
   const a = e.target.closest('[data-go]');
   if (!a) return;
@@ -250,29 +245,6 @@ root.addEventListener('click', (e) => {
   if (sheet.open) sheet.close();
   goTo(i, opens, NAV_PACE);
 });
-
-/* ---------- a new order for the levels (the order tool, order-tool.js) ----------
-   ids: every level's data-id, in the new order. The picture on screen stays on screen; the numbers, the list and the
-   tunnel follow the new order. */
-const levelsList = root.querySelector('.levels');
-function setOrder(ids) {
-  const byId = new Map(items.map((li) => [li.dataset.id, li]));
-  const next = ids.map((id) => byId.get(id)).filter(Boolean);
-  if (next.length !== count || new Set(next).size !== count) return false;
-  const here = items[wrap(Math.round(zoom))];
-  const offset = zoom - Math.round(zoom);
-  if (sheet.open) sheet.close();
-  items.splice(0, count, ...next);
-  next.forEach((li) => levelsList.append(li));
-  buildSubmenu();
-  zoom = target = items.indexOf(here) + offset;
-  jump = null;
-  frames.forEach((frame) => { frame.k = null; });
-  shown = -1;
-  fitMenu();
-  return true;
-}
-window.raumZoom = { items, label, setOrder };
 
 /* ---------- language: RO / EN, top right ----------
    Every text is in the page twice, in .lang-ro and .lang-en; body.is-en shows the English (as demo-web). The choice
@@ -307,21 +279,22 @@ let sheetLevel = -1;
 
 function fillSheet(i) {
   const li = items[i];
+  const isContact = li.dataset.id === 'contact';
   sheetLevel = i;
   // Contact has no facts row: its address is already the content
-  sheet.querySelector('.facts').style.display = li.dataset.id === 'contact' ? 'none' : ''; // (the stylesheet's flex beats [hidden])
-  sheet.querySelector('.facts .label').innerHTML = li.dataset.id === 'despre'
+  const facts = sheet.querySelector('.facts');
+  facts.style.display = isContact ? 'none' : ''; // (the stylesheet's flex beats [hidden])
+  facts.querySelector('.label').innerHTML = li.dataset.id === 'despre'
     ? '<span class="lang-ro">Studio</span><span class="lang-en">Studio</span>'
     : '<span class="lang-ro">Categorie</span><span class="lang-en">Category</span>';
-  sheet.querySelector('.facts .category').innerHTML = li.querySelector('.category').innerHTML;
+  facts.querySelector('.category').innerHTML = li.querySelector('.category').innerHTML;
   // then the level's other facts (place, client, year...), copied from its hidden .more-facts
-  const facts = sheet.querySelector('.facts');
   facts.querySelectorAll('.fact.is-more').forEach((f) => f.remove());
   li.querySelectorAll('.more-facts .fact').forEach((f) => { const copy = facts.appendChild(f.cloneNode(true)); copy.classList.add('is-more'); });
   // the title as the project list shows it; Contact shows none (it still names the dialog for screen readers)
   const title = sheet.querySelector('.title');
   title.innerHTML = label(i);
-  title.style.display = li.dataset.id === 'contact' ? 'none' : '';
+  title.style.display = isContact ? 'none' : '';
   sheet.querySelector('.body').innerHTML = li.querySelector('.details').innerHTML;
   content.scrollTop = 0;
 }
@@ -330,7 +303,6 @@ function openSheet(i) {
   if (!sheet.open) {
     fillSheet(i);
     sheet.show();
-    root.classList.add('is-open');
     return;
   }
   if (i === sheetLevel) return;
@@ -353,7 +325,6 @@ sheet.addEventListener('close', () => {
   sheet.querySelectorAll('.content.is-leaving').forEach((el) => el.remove());
   content.classList.remove('is-arriving');
   sheetLevel = -1;
-  root.classList.remove('is-open');
   lastInput = performance.now();
 });
 

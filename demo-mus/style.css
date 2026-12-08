@@ -43,7 +43,9 @@ body {
   canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 
   /* the picture as one, scaled about the window's centre while drawing zones (main.js setViewZoom) */
-  .view { position: absolute; inset: 0; transform-origin: 50% 50%; isolation: isolate; }
+  .view { position: absolute; inset: 0; transform-origin: 50% 50%; isolation: isolate; transition: opacity .45s ease; }
+  /* the first room, hidden until its walls' first layer is drawn (main.js setRoom), then faded in */
+  &.is-loading .view { opacity: 0; }
   /* the whole photo, behind the window's crop of it: shown only when zoomed out, dimmed outside the frame */
   .room-full { position: absolute; display: none; max-width: none; opacity: .45; pointer-events: none; user-select: none; }
   .view-frame { position: absolute; inset: 0; display: none; outline: 1px dashed rgba(255, 255, 255, .9); pointer-events: none; }

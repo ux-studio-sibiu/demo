@@ -518,6 +518,10 @@ function endCrossfade(box) {
   }));
 }
 
+// The room is shown only once what its walls show from the start is drawn on them, so nothing pops in after it:
+// until then the last room stays up (the crossfade's copy), or the first room stays hidden (.stage.is-loading).
+// After ROOM_WAIT it shows anyway, with what is ready; the rest comes in as it arrives.
+const ROOM_WAIT = 4000; // ms
 let roomToken = 0;
 async function setRoom(index) {
   const room = ROOMS[index];
@@ -549,12 +553,18 @@ async function setRoom(index) {
     showZoneSoft();
     showComposeButton();
     buildZoneMask();
-    compositionsReady.then(() => { pickVariants(); prepareCompositions(); });
     buildMask();
+    await Promise.race([
+      compositionsReady.then(() => { if (token === roomToken) { pickVariants(); return prepareCompositions(); } }),
+      new Promise(r => setTimeout(r, ROOM_WAIT)),
+    ]);
+    if (token !== roomToken) return;
     render();
     endCrossfade(fade);
+    stage.classList.remove('is-loading');
   } catch (e) {
     endCrossfade(fade);
+    stage.classList.remove('is-loading');
     say(e.message);
   }
 }
@@ -1382,29 +1392,33 @@ async function buildCompositionArt(z, comp = compositionOf(z)) {
   return { name: `the wall of zone ${zones.zones.indexOf(z) + 1}`, img: c, fit: [v.wall.x0, v.wall.y0, v.wall.w, v.wall.h] };
 }
 
-// get every composition of the room ready ahead of the first stroke, and its pictures as elements
+// get every composition of the room ready ahead of the first stroke, and its pictures as elements. Resolves once what
+// the walls show from the start (their first layer) is ready to draw: setRoom waits for it before showing the room.
 function prepareCompositions() {
   compositionArt.clear();
   visibleArt.clear();
   normalArt.clear();
-  if (!roomImage) return;
-  for (const z of zones.zones) prepareZone(z);
-  buildWallPictures();
+  if (!roomImage) return Promise.resolve();
+  const ready = [...zones.zones.map(prepareZone), buildWallPictures()];
   queueRender();
+  return Promise.all(ready.map(p => p.catch(() => {}))); // a picture that fails is left out, as when painting
 }
-// one zone's composition (and its pictures shown from the start) made ready
+// one zone's composition (and its pictures shown from the start) made ready; resolves once those it shows from the
+// start are drawn flat (warped in the next render)
 function prepareZone(z) {
   compositionArt.delete(z.id);
   visibleArt.delete(z.id);
   normalArt.delete(z.id);
-  if (!hasComposition(z)) return;
+  if (!hasComposition(z)) return Promise.resolve();
+  const ready = [];
   // its pictures laid on as they are (blend 'normal'): drawn alone, without their shadows (those stay multiplied, as
   // shade on the wall), for their shape
   const normal = compositionOf(z).items.filter(it => it.blend === 'normal').map(it => ({ ...it, shadow: 0 }));
   if (normal.length) {
     const entry = { art: null, warped: null, key: '' };
     normalArt.set(z.id, entry);
-    buildCompositionArt(z, { items: normal }).then(art => { if (normalArt.get(z.id) === entry) { entry.art = art; queueRender(); } });
+    entry.ready = buildCompositionArt(z, { items: normal }).then(art => { if (normalArt.get(z.id) === entry) { entry.art = art; queueRender(); } });
+    ready.push(entry.ready);
   }
   const job = buildCompositionArt(z).then(art => { if (compositionArt.get(z.id) === job) compositionArt.set(z.id, art); return art; });
   compositionArt.set(z.id, job);
@@ -1415,7 +1429,9 @@ function prepareZone(z) {
     const entry = { art: null, warped: null, key: '' };
     visibleArt.set(z.id, entry);
     entry.ready = buildCompositionArt(z, { items: shown }).then(art => { if (visibleArt.get(z.id) === entry) { entry.art = art; queueRender(); } });
+    ready.push(entry.ready);
   }
+  return Promise.all(ready);
 }
 
 // ---- pictures shown from the start (visible in the composer): each zone's drawn flat, laid on its plane at the
