@@ -1,0 +1,408 @@
+:root {
+  --bg: #141311;
+  --ink: #f6f3ec;
+  --muted: rgba(246, 243, 236, 0.62);
+  --faint: rgba(246, 243, 236, 0.24);
+  --paper: #f4f1ea;
+  --paper-ink: #1b1b1a;
+  --font: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  /* the menu, the tagline and the sheet */
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --pad: clamp(1.1rem, 2.6vw, 2.5rem);
+  --feather: 16%;
+  /* the shade over the pictures: how dark each band is at its edge, and how far in it fades out */
+  --shade-top: 0.55;
+  --shade-top-reach: 22%;
+  --shade-bottom: 0.7;
+  --shade-bottom-reach: 45%;
+  --shade-left: 0.4;
+  --shade-left-reach: 40%;
+  --vignette: 0.35;
+  --vignette-start: 55%;
+  /* the torn left edge of the sheet (from demo-web/style.css) */
+  --rough-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1200' preserveAspectRatio='none'%3E %3Cdefs%3E %3Cfilter id='rough' x='-5%25' y='-5%25' width='110%25' height='110%25' color-interpolation-filters='sRGB'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.002 0.004' numOctaves='2' seed='5' result='n1'/%3E %3CfeDisplacementMap in='SourceGraphic' in2='n1' scale='36' xChannelSelector='R' yChannelSelector='G' result='d1'/%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.03 0.012' numOctaves='3' seed='12' result='n2'/%3E %3CfeDisplacementMap in='d1' in2='n2' scale='26' xChannelSelector='G' yChannelSelector='R' result='d2'/%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.2 0.06' numOctaves='4' seed='19' result='n3'/%3E %3CfeDisplacementMap in='d2' in2='n3' scale='12' xChannelSelector='R' yChannelSelector='B' result='d3'/%3E %3CfeComponentTransfer in='d3'%3E%3CfeFuncA type='discrete' tableValues='0 1'/%3E%3C/feComponentTransfer%3E %3C/filter%3E %3C/defs%3E %3Crect x='34' y='-120' width='1300' height='1440' fill='%23fff' filter='url(%23rough)'/%3E %3C/svg%3E");
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* RO / EN: every text is there twice; body.is-en shows the English (script.js setLanguage) */
+body:not(.is-en) .lang-en { display: none; }
+body.is-en .lang-ro { display: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+.nsc-raum-zoom {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+
+  :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+  /* ---------- the tunnel ---------- */
+  /* hidden while the pictures load (script.js): a dark screen under the header, then the pictures fade in */
+  .stage {
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  &.is-loading .stage { opacity: 0; }
+
+
+  /* Every level is a full-screen picture scaled around the center, its edges feathered into the one around it. */
+  .frame {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+    mask-image:
+      linear-gradient(to right, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent),
+      linear-gradient(to bottom, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent);
+    mask-composite: intersect;
+  }
+
+  /* darkens the corners the text sits in, so it reads over any picture */
+  .shade {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(20, 19, 17, var(--shade-top)), transparent var(--shade-top-reach)),
+      linear-gradient(to top, rgba(20, 19, 17, var(--shade-bottom)), transparent var(--shade-bottom-reach)),
+      linear-gradient(to right, rgba(20, 19, 17, var(--shade-left)), transparent var(--shade-left-reach)),
+      radial-gradient(ellipse at center, transparent var(--vignette-start), rgba(20, 19, 17, var(--vignette)));
+  }
+
+  /* ---------- header ---------- */
+  .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    /* the logo group on top, the menu under it, both on the left */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.5rem;
+    padding: var(--pad);
+  }
+
+  /* RO / EN, in the top right corner: the current language in bold */
+  .lang-toggle {
+    position: absolute;
+    top: var(--pad);
+    right: var(--pad);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.07em;
+    color: #fff;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.85), 0 1px 10px rgba(0, 0, 0, 0.6);
+
+    .is-current { font-weight: 700; }
+    span:not(.is-current):hover { text-decoration: underline 1px; text-underline-offset: 0.35em; }
+  }
+
+  /* the logo left of the name and tagline; the two lines sit tight together on the logo's bottom edge
+     (an empty first row takes up the rest of its height) */
+  .brand {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: 1fr auto auto;
+    column-gap: 0.6rem;
+    row-gap: 0.1rem;
+    line-height: 1.1;
+
+    .wordmark { grid-row: 2; }
+    .tagline { grid-row: 3; }
+  }
+
+  /* light lines on a see-through ground (made from demo-web's logo, which is black on white) */
+  .logo {
+    grid-row: 1 / -1;
+    display: block;
+    width: 4.2rem;
+    height: auto;
+  }
+
+  /* set with the type kit */
+  .wordmark {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 25.5px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+
+  .tagline {
+    font-size: 0.85rem;   /* the size of the project list under Proiecte */
+    font-family: var(--font-mono);
+    letter-spacing: 0.07em;
+    color: #fff;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.85), 0 1px 10px rgba(0, 0, 0, 0.6);
+  }
+
+  .main-nav {
+    font-family: var(--font-mono);
+    letter-spacing: 0.07em;
+    display: flex;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+    font-size: 0.92rem;
+    font-weight: 400;
+
+    /* every link pure white, with a dark halo (a tight edge plus a soft glow) so it reads over any picture */
+    a {
+      position: relative;
+      padding-bottom: 0.3rem;
+      color: #fff;
+      text-shadow: 0 0 2px rgba(0, 0, 0, 0.85), 0 1px 10px rgba(0, 0, 0, 0.6);
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: currentColor;
+        box-shadow: 0 0 2px rgba(0, 0, 0, 0.85);
+        visibility: hidden;
+      }
+
+      /* the underline simply appears: no animation */
+      &:hover::after,
+      &.is-current::after { visibility: visible; }
+    }
+
+    /* Proiecte's list: always open; no box, just the names over the pictures, left-aligned with the word Proiecte.
+       script.js moves the whole menu left when the longest name would run off the screen. */
+    .has-menu { position: relative; }
+
+    .submenu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      display: grid;
+      justify-items: start;
+      gap: 0.15rem;
+      margin: 0;
+      padding: 1.4rem 0 0;
+      list-style: none;
+      white-space: nowrap;
+
+      /* only the name is underlined (under the pointer, and the current project), not its number */
+      a {
+        padding: 0.12rem 0 0.2rem;
+        font-size: 0.85rem;
+
+        &::after { content: none; }
+        &:hover .name,
+        &.is-current .name { text-decoration: underline 1px; text-underline-offset: 0.35em; }
+      }
+    }
+  }
+
+  /* ---------- the sheet: an opened level, drawn like demo-web's project panel ----------
+     A white sheet on the right with a torn left edge (demo-web's torn edge), a hand-drawn close button,
+     the title, a line of facts, the text and the pictures (never cropped). It fades in, as there. */
+  .sheet {
+    --paper-ink: #1b1b1a;
+    --paper-muted: #57544d;
+
+    /* opened with show(), not as a modal: no overlay, so it sits above the header itself */
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 40;
+    width: min(900px, 94vw);
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: none;
+    color: var(--paper-ink);
+    font-family: var(--font-mono);   /* Space Mono, like the menu */
+    user-select: text;
+
+    &[open] { animation: page-fade 0.35s ease both; }
+
+    /* hand-drawn circle with a wobbly x on a white ring; the inside greys under the pointer */
+    .close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M25.5 5.2C35.8 5 43.2 13.1 42.9 23.6 42.6 34.2 34.6 42.8 23.8 42.7 13.4 42.6 5.3 34.5 5.4 24.1 5.5 14.6 12.2 6.6 21.8 5.6Z' fill='none' stroke='%23fff' stroke-width='8' stroke-linejoin='round'/%3E%3Cpath d='M25.5 5.2C35.8 5 43.2 13.1 42.9 23.6 42.6 34.2 34.6 42.8 23.8 42.7 13.4 42.6 5.3 34.5 5.4 24.1 5.5 14.6 12.2 6.6 21.8 5.6Z' fill='%23fff'/%3E%3Cpath d='M25.5 5.2C35.8 5 43.2 13.1 42.9 23.6 42.6 34.2 34.6 42.8 23.8 42.7 13.4 42.6 5.3 34.5 5.4 24.1 5.5 14.6 12.2 6.6 21.8 5.6 24.9 5.3 28.4 5.7 30.6 7.1M17 16.6Q23.8 23.2 31.3 31.7M31.4 16.8Q23.9 24.4 16.5 31.3' fill='none' stroke='%231b1b1a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      font-size: 0;
+      color: transparent;
+
+      &:hover { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M25.5 5.2C35.8 5 43.2 13.1 42.9 23.6 42.6 34.2 34.6 42.8 23.8 42.7 13.4 42.6 5.3 34.5 5.4 24.1 5.5 14.6 12.2 6.6 21.8 5.6Z' fill='none' stroke='%23fff' stroke-width='8' stroke-linejoin='round'/%3E%3Cpath d='M25.5 5.2C35.8 5 43.2 13.1 42.9 23.6 42.6 34.2 34.6 42.8 23.8 42.7 13.4 42.6 5.3 34.5 5.4 24.1 5.5 14.6 12.2 6.6 21.8 5.6Z' fill='%23dcdcda'/%3E%3Cpath d='M25.5 5.2C35.8 5 43.2 13.1 42.9 23.6 42.6 34.2 34.6 42.8 23.8 42.7 13.4 42.6 5.3 34.5 5.4 24.1 5.5 14.6 12.2 6.6 21.8 5.6 24.9 5.3 28.4 5.7 30.6 7.1M17 16.6Q23.8 23.2 31.3 31.7M31.4 16.8Q23.9 24.4 16.5 31.3' fill='none' stroke='%231b1b1a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+    }
+
+    :focus-visible { outline: 1px solid var(--paper-ink); outline-offset: 4px; }
+
+    /* the white paper: demo-web's torn-left mask; the text scrolls over it and the extra left padding
+       clears the tear */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      -webkit-mask: var(--rough-left) left center / 100% 100% no-repeat;
+      mask: var(--rough-left) left center / 100% 100% no-repeat;
+    }
+
+    .content {
+      position: relative;
+      height: 100%;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 6rem 2.5rem 4rem 4.5rem;
+      /* another level picked while it is open: a plain crossfade (script.js SWAP), the old copy fading out on top */
+      &.is-arriving { animation: page-fade 0.35s ease both; }
+
+      &.is-leaving {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        animation: page-fade 0.35s ease reverse both;
+      }
+    }
+
+    /* set like the project list: "06. Casa Pleșcan", one size, one colour */
+    .title {
+      margin: 0 0 1rem;
+      font-size: 1.9rem;
+      font-weight: 400;
+      letter-spacing: 0.07em;
+      line-height: 1.25;
+    }
+
+    /* the facts under the title: one row between a line above and the pictures */
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem 2.5rem;
+      margin: 0 0 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--paper-ink);
+
+      dt {
+        margin-bottom: 0.15rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--paper-muted);
+      }
+
+      dd { margin: 0; font-size: 0.95rem; line-height: 1.45; }
+    }
+
+    /* the text: justified and hyphenated, as there */
+    .body > p {
+      max-width: 64ch;
+      margin: 0 0 1.1em;
+      font-size: 1rem;
+      line-height: 1.75;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    /* room between the text and the pictures (the English twins sit beside the Romanian, so not p:last-of-type) */
+    .body > p + :not(p) { margin-top: 1.9rem; }
+
+    /* who made it, after the pictures: the facts' labels and lines, in columns */
+    .credits {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+      gap: 1.5rem 2.5rem;
+      margin: 4rem 0 0;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--paper-ink);
+
+      dt {
+        margin-bottom: 0.3rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--paper-muted);
+      }
+
+      dd { margin: 0; font-size: 0.85rem; line-height: 1.6; }
+    }
+
+    /* the pictures: the first full width, then two by two; a single picture stands alone */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 4.5rem 1.75rem;
+
+      img:first-child { grid-column: 1 / -1; }
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 1.6rem;
+
+      dt {
+        font-size: 0.68rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--paper-muted);
+      }
+
+      dd { margin: 0.3rem 0 0; font-size: 1.3rem; line-height: 1.4; }
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sheet .close { right: 0.75rem; top: 0.75rem; }
+    .sheet .facts { flex-wrap: wrap; }
+    .sheet .content { padding: 5rem 1.25rem 3rem 2.5rem; }
+    .sheet .gallery { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 720px) {
+    .tagline { display: none; }
+  }
+}
+
+@keyframes page-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

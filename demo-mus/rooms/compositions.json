@@ -10,29 +10,31 @@
               "src": "art/uploads/mxdc3ued-74cft.jpg",
               "x": 0.9024182481171308,
               "y": 0.5662774673263383,
-              "w": 0.4549257735802863,
-              "h": 0.2802611851195605,
+              "w": 0.4499257735802863,
+              "h": 0.2752611851195605,
               "rot": 0,
               "frame": {
                 "w": 0,
                 "color": "#1b1b1b"
               },
               "mat": {
-                "w": 0.0025,
+                "w": 0,
                 "color": "#ffffff"
               },
               "depth": 0,
               "shadow": 0.25,
-              "mount": "paper",
+              "mount": "plain",
               "frameW": 0.0088,
               "edge": 1,
-              "shadowDir": 82
+              "shadowDir": 82,
+              "matW": 0.0025
             }
           ],
           "background": {
             "src": "art/uploads/mxczfff9-mt5kq.jpg",
-            "scale": 0.26,
-            "opacity": 0.24
+            "scale": 0.47,
+            "opacity": 0.24,
+            "tone": -0.13
           }
         },
         {
@@ -112,8 +114,8 @@
           "src": "art/raum.jpg",
           "x": 0.6012055751688482,
           "y": 0.5,
-          "w": 0.23213676963049507,
-          "h": 0.11943712421621779,
+          "w": 0.2920698461439585,
+          "h": 0.15027340368884406,
           "rot": 0,
           "frame": {
             "w": 0,
@@ -233,9 +235,10 @@
             }
           ],
           "background": {
-            "src": "art/uploads/mxdfephn-pu43d.jpg",
-            "opacity": 0.58,
-            "scale": 0.44
+            "src": "art/uploads/mxczfff9-mt5kq.jpg",
+            "scale": 0.47,
+            "opacity": 0.24,
+            "tone": -0.12
           }
         },
         {

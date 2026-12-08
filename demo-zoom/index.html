@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAUM — în profunzime</title>
+  <meta name="description" content="RAUM, birou de arhitectură și (r)urbanism din Cluj-Napoca: proiectele, unul în altul.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&family=IBM+Plex+Mono:wght@700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <!-- the order tool (ORDER, bottom left; Shift+O): remove these two tags and its two files to drop it -->
+  <link rel="stylesheet" href="order-tool.css">
+</head>
+<body>
+  <!-- A website concept: the whole site is one infinite zoom. Every project, About and Contact is a picture in it,
+       each picture opening out of the one before. Scroll (or swipe, or the arrow keys) goes deeper; the index on the
+       right and the menu jump to a level; "Vezi proiectul" opens its sheet. -->
+  <main class="nsc-raum-zoom is-loading">
+    <header class="site-header">
+      <a class="brand" href="#" data-go="0" aria-label="RAUM, înapoi la început">
+        <img class="logo" src="media/logo-raum.png" alt="" width="160" height="157">
+        <span class="wordmark">RAUM</span>
+        <span class="tagline"><span class="lang-ro">arhitectură și (r)urbanism</span><span class="lang-en">architecture and (r)urban planning</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <!-- under Proiecte, an always-open list of every project, text only over the pictures; script.js fills
+             it from .levels, and each entry travels to its picture -->
+        <div class="has-menu">
+          <a href="#proiecte" data-go="projects"><span class="lang-ro">Proiecte</span><span class="lang-en">Projects</span></a>
+          <ol class="submenu"></ol>
+        </div>
+        <a href="#despre" data-go="despre"><span class="lang-ro">Despre</span><span class="lang-en">About</span></a>
+        <a href="#contact" data-go="contact">Contact</a>
+      </nav>
+      <!-- RO / EN, top right (script.js setLanguage) -->
+      <button class="lang-toggle" type="button" aria-label="Schimbă limba / Switch language"><span class="is-current">RO</span> / <span>EN</span></button>
+    </header>
+
+    <!-- The levels, in order; script.js builds the tunnel from them. data-src is the picture.
+         .details is what the sheet shows when the level is opened. -->
+    <ol class="levels" hidden>
+      <li data-src="media/art/gradina-raum.webp" data-id="gradina-raum">
+        <h2 class="title"><span class="lang-ro">Grădina RAUM</span><span class="lang-en">RAUM Garden</span></h2>
+        <p class="category"><span class="lang-ro">Spațiu public · plan desenat de mână</span><span class="lang-en">Public space · hand-drawn plan</span></p>
+        <div class="details">
+          <img src="media/art/gradina-raum.webp" alt="Planul grădinii, desenat de mână" loading="lazy">
+        </div>
+      </li>
+      <li data-src="media/art/amfiteatru.webp" data-id="amfiteatru">
+        <h2 class="title"><span class="lang-ro">Ansamblu locuințe „Amfiteatru”</span><span class="lang-en">“Amphitheatre” Housing Complex</span></h2>
+        <p class="category"><span class="lang-ro">Amenajare spații urbane</span><span class="lang-en">Urban space planning</span></p>
+        <dl class="more-facts" hidden>
+          <div class="fact"><dt><span class="lang-ro">Loc</span><span class="lang-en">Place</span></dt><dd>Cluj-Napoca</dd></div>
+          <div class="fact"><dt><span class="lang-ro">Beneficiar</span><span class="lang-en">Client</span></dt><dd>La Donna Imobile</dd></div>
+        </dl>
+        <div class="details">
+          <p class="lead lang-ro">Locuințe în trepte, adunate în jurul unui spațiu comun.</p>
+          <p class="lead lang-en">Stepped housing, gathered around a shared space.</p>
+          <p class="lang-ro">Proiectul propune un concept de ansamblu de locuințe ce integrează spații pietonale diversificate, gradări ale spațiului exterior de la piațete și grădini publice spre spațiul privat al grădinilor fiecărui apartament. Spațiile carosabile sunt clar diferențiate de spațiile pietonale și de ale bicicliștilor; pe cât posibil ele sunt îngropate pentru a oferi maximum de spațiu omului. Cele două piațete pietonale alcătuiesc spațiul de socializare ce are ca scop coagularea comunității. Spațiul verde este suplimentat cu terase înierbate accesibile tuturor.</p>
+          <p class="lang-en">The project proposes a collective housing concept that integrates a variety of pedestrian spaces, grading the outdoor space from small squares and public gardens to the private gardens of each apartment. Car traffic is clearly separated from pedestrian and bicycle routes and is placed underground wherever possible, leaving the space above to the people who live here. The two pedestrian squares form the social space of the community. The green space at ground level is extended by planted roof terraces open to everyone.</p>
+          <p class="lang-ro">Spațiul parterelor este destinat comerțului și serviciilor. Locurile de joacă pentru copii sunt amplasate astfel încât să fie ușor de supravegheat și să presupună doar în cazuri excepționale traversări ale carosabilului.</p>
+          <p class="lang-en">The ground floors hold shops and services. The playgrounds are placed so they are easy to watch over and only in exceptional cases require crossing a road.</p>
+          <p class="lang-ro">Proiectul folosește avantajele terenului în pantă în configurarea unui cadru de viață ce face trecerea de la mediul construit dens la cadrul natural. Sensul este evidențiat atât de tipul de material, cu accent evident pe materialele eco-friendly, de volumetria corpurilor, de configurarea spațiilor de întâlnire și traversare, cât și de corelarea dintre destinațiile spațiilor și condițiile de mediu (panta terenului, însorire, vânturi dominante, vecinătăți).</p>
+          <p class="lang-en">The project uses the slope of the site to shape a setting that moves from the dense built fabric to the natural landscape. This is expressed through the materials, with a clear focus on eco-friendly ones, through the massing of the volumes, the layout of meeting and passage spaces, and the link between each space's use and the site conditions (slope, sunlight, dominant winds, neighbours).</p>
+          <p class="lang-ro">Într-un echilibru sensibil între efort și efect, natural și artificial, ansamblul țintește să facă plăcută locuirea colectivă.</p>
+          <p class="lang-en">In a sensitive balance between effort and effect, natural and artificial, the complex aims to make collective living a pleasant one.</p>
+          <div class="gallery">
+            <img src="media/art/amfiteatru.webp" alt="Pictură: rânduri de case pe un câmp portocaliu, sub cer albastru" loading="lazy">
+            <img src="media/projects/amfiteatru/amfiteatru-2.webp" alt="" loading="lazy">
+            <img src="media/projects/amfiteatru/amfiteatru-3.webp" alt="" loading="lazy">
+          </div>
+          <dl class="credits">
+            <div class="fact"><dt><span class="lang-ro">Autori</span><span class="lang-en">Authors</span></dt><dd>Arh. Horațiu Răcășan<br>Arh. Ion Andreca<br>Arh. Dragoș Ciorobatcă<br>Arh. Demeter Kinga<br>Arh. Perdi Levente<br>Arh. Anamaria Popa<br>Arh. Mark Sztahura</dd></div>
+            <div class="fact"><dt><span class="lang-ro">Imagini 3D</span><span class="lang-en">3D images</span></dt><dd>Vlad Moldovan</dd></div>
+            <div class="fact"><dt><span class="lang-ro">Structuri</span><span class="lang-en">Structural engineering</span></dt><dd>Dr. Ing. Dan Turda<br>Ing. Csaki Romeo</dd></div>
+            <div class="fact"><dt><span class="lang-ro">Instalații</span><span class="lang-en">Mechanical engineering</span></dt><dd>DAS Instal</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li data-src="media/art/cartierul-dealul-lomb.webp" data-id="dealul-lomb">
+        <h2 class="title"><span class="lang-ro">Cartierul Dealul Lomb</span><span class="lang-en">“Dealul Lomb” District</span></h2>
+        <p class="category"><span class="lang-ro">Urbanism</span><span class="lang-en">Urban planning</span></p>
+        <dl class="more-facts" hidden>
+          <div class="fact"><dt><span class="lang-ro">Loc</span><span class="lang-en">Place</span></dt><dd>Cluj-Napoca</dd></div>
+          <div class="fact"><dt><span class="lang-ro">Suprafață</span><span class="lang-en">Area</span></dt><dd>267 ha</dd></div>
+          <div class="fact"><dt><span class="lang-ro">An proiectare</span><span class="lang-en">Project year</span></dt><dd>2007–2008</dd></div>
+          <div class="fact"><dt><span class="lang-ro">Beneficiar</span><span class="lang-en">Client</span></dt><dd>Impact Developer &amp; Contractor SA</dd></div>
+        </dl>
+        <div class="details">
+          <p class="lead lang-ro">Un cartier nou, desenat după panta dealului.</p>
+          <p class="lead lang-en">A new district, drawn along the slope of the hill.</p>
+          <p class="lang-ro">Obiectivul acestui proiect a fost un cartier complet nou, pentru minimum 20.000 de locuitori, dotat cu toate cele necesare unei existențe normale (locuințe confortabile, parcuri, spații verzi, transport în comun, dotări sportive, circulații alternative, utilități, unități de învățământ, cercetare etc.), precum și două centre de cartier. Acesta va fi amplasat la 1 km de limita nordică a intravilanului Cluj, ocupând coama și versanții dealului cu același nume.</p>
+          <p class="lang-en">The aim of this project was a completely new district for at least 20,000 inhabitants, with everything needed for everyday life (comfortable homes, parks, green spaces, public transport, sports facilities, alternative routes, utilities, schools, research centres and more), as well as two district centres. The new district lies 1 km north of the Cluj city limits, on the ridge and slopes of the hill of the same name.</p>
+          <p class="lang-ro">Ca ordin de mărime, suprafața aferentă acestui obiectiv este de 267 de hectare, iar diferența de nivel dintre punctul minim și cel maxim al sitului este de 200 de metri.</p>
+          <p class="lang-en">The site covers 267 hectares, and the difference in level between its lowest and highest points is 200 metres.</p>
+          <p class="lang-ro">Deși întreaga echipă care a contribuit la finalizarea acestui proiect speră ca acest cartier să se și realizeze așa cum a fost conceput, cu siguranță și timpul va avea ceva de spus.</p>
+          <p class="lang-en">Although the whole team behind the project hopes the district will be built as it was conceived, only time can tell.</p>
+          <div class="gallery">
+            <img src="media/art/cartierul-dealul-lomb.webp" alt="Pictură: conturul cartierului, alb pe roșu" loading="lazy">
+            <img src="media/projects/dealul-lomb/dealul-lomb-8.webp" alt="" loading="lazy">
+            <img src="media/projects/dealul-lomb/dealul-lomb-2.webp" alt="" loading="lazy">
+          </div>
+          <dl class="credits">
+            <div class="fact"><dt>RAUM</dt><dd>Arh. Horațiu Răcășan<br>Arh. Dragoș Ciorobatcă<br>Arh. Ion Andreca<br>Arh. Perdi Levente<br>Arh. Anamaria Popa<br>Arh. Demeter Kinga<br>Stud. Arh. Alexandra Timpău<br>Stud. Arh. Radu Mărginean<br>Stud. Horticol. Maria Dudaș</dd></div>
+            <div class="fact"><dt>Arhitectonica</dt><dd>Arh. Marcel Dan Crișan</dd></div>
+            <div class="fact"><dt>Euro</dt><dd>Arh. Marcel Dan Crișan<br>Ing. Dana Crișan<br>Ing. Georgeta Trif<br>Cons. Arh. Adriana Măgerușan</dd></div>
+            <div class="fact"><dt><span class="lang-ro">Consultant urbanism</span><span class="lang-en">Urban planning consultant</span></dt><dd>Dr. Arh. Vasile Mitrea</dd></div>
+            <div class="fact"><dt><span class="lang-ro">Colaboratori</span><span class="lang-en">Collaborators</span></dt><dd>DP Consult SA<br>Progir SA<br>Energobit SA<br>Safit Instal SRL<br>Geo Top SRL<br>Proiect Geo 2003 SRL</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li data-src="media/art/banca-de-sticla.webp" data-id="banca-de-sticla">
+        <h2 class="title"><span class="lang-ro">Banca de sticlă</span><span class="lang-en">Glass Bench</span></h2>
+        <p class="category"><span class="lang-ro">Obiecte</span><span class="lang-en">Objects</span></p>
+        <div class="details">
+          <img src="media/art/banca-de-sticla.webp" alt="Pictură: un pătrat de sticlă pe albastru" loading="lazy">
+        </div>
+      </li>
+      <li data-src="media/projects/casa-feleacu/feleacu-1.webp" data-id="feleacu">
+        <h2 class="title">Casa Feleacu</h2>
+        <p class="category"><span class="lang-ro">Rezidențial</span><span class="lang-en">Residential</span></p>
+        <dl class="more-facts" hidden>
+          <div class="fact"><dt><span class="lang-ro">Loc</span><span class="lang-en">Place</span></dt><dd><span class="lang-ro">Loc. Feleacu, jud. Cluj</span><span class="lang-en">Feleacu, Cluj County</span></dd></div>
+          <div class="fact"><dt><span class="lang-ro">Beneficiar</span><span class="lang-en">Client</span></dt><dd>Lucian Pop</dd></div>
+          <div class="fact"><dt><span class="lang-ro">An proiectare</span><span class="lang-en">Project year</span></dt><dd>2020</dd></div>
+        </dl>
+        <div class="details">
+          <p class="lead lang-ro">O casă așezată pe culmea dealului, deschisă spre vale.</p>
+          <p class="lead lang-en">A house set on the crest of the hill, open to the valley.</p>
+          <div class="gallery">
+            <img src="media/projects/casa-feleacu/feleacu-2.webp" alt="" loading="lazy">
+            <img src="media/projects/casa-feleacu/feleacu-3.webp" alt="" loading="lazy">
+            <img src="media/projects/casa-feleacu/feleacu-4.webp" alt="" loading="lazy">
+          </div>
+          <dl class="credits">
+            <div class="fact"><dt><span class="lang-ro">Autori</span><span class="lang-en">Authors</span></dt><dd>Arh. Horațiu Răcășan<br>Arh. Cezar Cîmpeanu<br>Arh. Marina Gingirof</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li data-src="media/art/schita-petresti.webp" data-id="schita-petresti">
+        <h2 class="title"><span class="lang-ro">Schiță Petrești</span><span class="lang-en">Petrești Sketch</span></h2>
+        <p class="category"><span class="lang-ro">Desen de mână</span><span class="lang-en">Hand drawing</span></p>
+        <div class="details">
+          <img src="media/art/schita-petresti.webp" alt="Schiță în creion" loading="lazy">
+        </div>
+      </li>
+      <li data-src="media/art/casa-plescan.webp" data-id="plescan">
+        <h2 class="title">Casa Pleșcan</h2>
+        <p class="category"><span class="lang-ro">Rezidențial</span><span class="lang-en">Residential</span></p>
+        <dl class="more-facts" hidden>
+          <div class="fact"><dt><span class="lang-ro">Loc</span><span class="lang-en">Place</span></dt><dd>Cluj-Napoca</dd></div>
+          <div class="fact"><dt><span class="lang-ro">Beneficiar</span><span class="lang-en">Client</span></dt><dd>Direct Client Services SRL</dd></div>
+          <div class="fact"><dt><span class="lang-ro">An realizare</span><span class="lang-en">Completed</span></dt><dd>2007</dd></div>
+        </dl>
+        <div class="details">
+          <p class="lead lang-ro">O casă de familie, între grădină și livadă.</p>
+          <p class="lead lang-en">A family house, between garden and orchard.</p>
+          <p class="lang-ro">Transilvania este plină de versanți abrupți cu panorame deosebite. Locurile aparte cer soluții pe măsură. În cazurile de față am încercat, la rândul nostru, să punem împreună omul și locul, sperând ca din această alăturare să rezulte un spațiu firesc. De fiecare dată, dificultățile întâmpinate și restricțiile de orice fel (de legislație, structurale, de buget) n-au făcut decât să ne dea un nou impuls în „șlefuirea” gândului de început.</p>
+          <p class="lang-en">Transylvania is full of steep slopes with remarkable views, and places like these call for solutions to match. Here, too, we tried to bring the person and the place together, hoping the pairing would produce a natural space. Each time, the difficulties and restrictions of every kind (legal, structural, budgetary) only pushed us further in refining the original idea.</p>
+          <p class="lang-ro">Deși au trecut patru ani de la implicarea în acest gen de proiecte, de fiecare dată descoperim lucruri noi în fiecare loc în care suntem chemați să intervenim. Caracteristica arhitecturală de bază a acestor proiecte este compunerea unor forme geometrice simple cu topologiile locului, ca extensii ale peisajului natural, având la bază trasee regulatoare tradiționale.</p>
+          <p class="lang-en">Four years into this kind of project, we still discover something new in every place we are asked to work in. The defining architectural trait of these houses is the way simple geometric forms are composed with the lie of the land, as extensions of the natural landscape, guided by traditional regulating lines.</p>
+          <div class="gallery">
+            <img src="media/art/casa-plescan.webp" alt="Pictură: casa, în alb pe violet" loading="lazy">
+            <img src="media/projects/casa-plescan/plescan-4.webp" alt="Schiță în creion" loading="lazy">
+            <img src="media/projects/casa-plescan/plescan-6.webp" alt="Schiță în creion" loading="lazy">
+            <img src="media/projects/casa-plescan/plescan-1.webp" alt="" loading="lazy">
+            <img src="media/projects/casa-plescan/plescan-2.webp" alt="" loading="lazy">
+          </div>
+          <dl class="credits">
+            <div class="fact"><dt><span class="lang-ro">Autor</span><span class="lang-en">Author</span></dt><dd>Arh. Horațiu Răcășan</dd></div>
+            <div class="fact"><dt><span class="lang-ro">Colaboratori</span><span class="lang-en">Collaborators</span></dt><dd><span class="lang-ro">Echipa RAUM</span><span class="lang-en">RAUM team</span></dd></div>
+            <div class="fact"><dt><span class="lang-ro">Structuri</span><span class="lang-en">Structural engineering</span></dt><dd>Dr. Ing. Dan Turda<br>Lamina SRL<br>Proseti SRL</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li data-src="media/art/poarta-raum.webp" data-id="poarta-raum">
+        <h2 class="title"><span class="lang-ro">Poarta RAUM</span><span class="lang-en">RAUM Gate</span></h2>
+        <p class="category"><span class="lang-ro">Obiecte</span><span class="lang-en">Objects</span></p>
+        <div class="details">
+          <img src="media/art/poarta-raum.webp" alt="Pictură: poarta, în turcoaz pe albastru" loading="lazy">
+        </div>
+      </li>
+      <li data-src="media/projects/electrica/electrica-8.webp" data-id="electrica">
+        <h2 class="title"><span class="lang-ro">Sediu Electrica Cluj-Napoca</span><span class="lang-en">Electrica Headquarters, Cluj-Napoca</span></h2>
+        <p class="category"><span class="lang-ro">Birouri</span><span class="lang-en">Office</span></p>
+        <dl class="more-facts" hidden>
+          <div class="fact"><dt><span class="lang-ro">Loc</span><span class="lang-en">Place</span></dt><dd><span class="lang-ro">Cluj-Napoca, jud. Cluj</span><span class="lang-en">Cluj-Napoca, Cluj County</span></dd></div>
+          <div class="fact"><dt><span class="lang-ro">Beneficiar</span><span class="lang-en">Client</span></dt><dd>SDEE TN S.A.</dd></div>
+          <div class="fact"><dt><span class="lang-ro">An proiectare</span><span class="lang-en">Project year</span></dt><dd>2021</dd></div>
+        </dl>
+        <div class="details">
+          <p class="lead lang-ro">Centru de relații cu utilizatorul și dispecerat — Structura Regională Cluj.</p>
+          <p class="lead lang-en">Customer relations and dispatch centre — Cluj Regional Branch.</p>
+          <!-- PLACEHOLDER text, as in demo-web: their site has no description for this project -->
+          <p class="lang-ro">Noul sediu reunește centrul de relații cu utilizatorii și dispeceratul regional într-un volum compact, pe cinci niveluri. Parterul, deschis spre stradă și spre grădina din fața clădirii, primește publicul; etajele găzduiesc birourile și camera de dispecerat, care funcționează non-stop.</p>
+          <p class="lang-en">The new headquarters brings the customer relations centre and the regional dispatch together in one compact, five-storey volume. The ground floor, open to the street and to the garden in front, receives the public; the upper floors hold the offices and the dispatch room, which runs around the clock.</p>
+          <p class="lang-ro">Fațadele sunt învelite într-un ecran de lamele albe, orientate diferit pe fiecare latură în funcție de însorire. Ecranul filtrează lumina, protejează spațiile de lucru de supraîncălzire și dă clădirii o imagine unitară, care se schimbă pe parcursul zilei. Câteva ferestre mari, decupate în ecran, marchează spațiile comune și privesc spre oraș.</p>
+          <p class="lang-en">The facades are wrapped in a screen of white louvres, angled differently on each side according to the sun. The screen filters the light, keeps the workspaces from overheating and gives the building a single, coherent image that changes through the day. A few large openings cut into the screen mark the shared spaces and look out over the city.</p>
+          <p class="lang-ro">Amenajarea exterioară continuă ideea de spațiu deschis: alei, bănci și vegetație transformă incinta într-un mic parc de cartier, accesibil și celor care nu au treabă la ghișeu.</p>
+          <p class="lang-en">The landscaping carries the idea of openness outside: paths, benches and planting turn the plot into a small neighbourhood park, open even to those with no business at the counter.</p>
+          <div class="gallery">
+            <img src="media/projects/electrica/electrica-8.webp" alt="Desen: fațada în linii" loading="lazy">
+            <img src="media/projects/electrica/electrica-2.webp" alt="" loading="lazy">
+            <img src="media/projects/electrica/electrica-4.webp" alt="" loading="lazy">
+          </div>
+          <dl class="credits">
+            <div class="fact"><dt><span class="lang-ro">Autori</span><span class="lang-en">Authors</span></dt><dd>Arh. Horațiu Răcășan<br>Arh. Andrei Margin<br>Arh. Cezar Cîmpeanu<br>Arh. Andrei Șimon</dd></div>
+            <div class="fact"><dt><span class="lang-ro">Structuri</span><span class="lang-en">Structural engineering</span></dt><dd>Ing. Cătălin Moga</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li data-src="media/art/banca-roaba.webp" data-id="banca-roaba">
+        <h2 class="title"><span class="lang-ro">Banca roabă</span><span class="lang-en">Wheelbarrow Bench</span></h2>
+        <p class="category"><span class="lang-ro">Obiecte</span><span class="lang-en">Objects</span></p>
+        <div class="details">
+          <img src="media/art/banca-roaba.webp" alt="Pictură: un pătrat negru pe galben" loading="lazy">
+        </div>
+      </li>
+      <li data-src="media/art/pug-jucu.webp" data-id="pug-jucu">
+        <h2 class="title"><span class="lang-ro">PUG Jucu</span><span class="lang-en">Jucu General Urban Plan</span></h2>
+        <p class="category"><span class="lang-ro">Urbanism</span><span class="lang-en">Urban planning</span></p>
+        <div class="details">
+          <img src="media/art/pug-jucu.webp" alt="Planul urbanistic general al comunei Jucu" loading="lazy">
+        </div>
+      </li>
+      <li data-src="media/art/casa-din-gradina.webp" data-id="casa-din-gradina">
+        <h2 class="title"><span class="lang-ro">Casa din grădină</span><span class="lang-en">Garden House</span></h2>
+        <p class="category"><span class="lang-ro">Rezidențial · schiță</span><span class="lang-en">Residential · sketch</span></p>
+        <div class="details">
+          <img src="media/art/casa-din-gradina.webp" alt="Schiță: alb pe negru" loading="lazy">
+        </div>
+      </li>
+      <li data-src="media/art/libraria-carturesti.webp" data-id="carturesti">
+        <h2 class="title"><span class="lang-ro">Librăria Cărturești</span><span class="lang-en">Cărturești Bookshop</span></h2>
+        <p class="category"><span class="lang-ro">Comercial</span><span class="lang-en">Commercial</span></p>
+        <div class="details">
+          <img src="media/art/libraria-carturesti.webp" alt="Cuburi de lemn" loading="lazy">
+        </div>
+      </li>
+      <li data-src="media/projects/petresti/petresti-4.webp" data-id="petresti">
+        <h2 class="title">Petreștii de Jos</h2>
+        <p class="category"><span class="lang-ro">Rezidențial / Turistic</span><span class="lang-en">Residential / Touristic</span></p>
+        <dl class="more-facts" hidden>
+          <div class="fact"><dt><span class="lang-ro">Loc</span><span class="lang-en">Place</span></dt><dd><span class="lang-ro">Petreștii de Jos, jud. Cluj</span><span class="lang-en">Petreștii de Jos, Cluj County</span></dd></div>
+          <div class="fact"><dt><span class="lang-ro">Beneficiar</span><span class="lang-en">Client</span></dt><dd><span class="lang-ro">Casa Rațiu de Nagylak</span><span class="lang-en">Rațiu House of Nagylak</span></dd></div>
+        </dl>
+        <div class="details">
+          <p class="lead lang-ro">Case de oaspeți la intrarea în Cheile Turzii.</p>
+          <p class="lead lang-en">Guest houses at the entrance to the Turda Gorge.</p>
+          <div class="gallery">
+            <img src="media/projects/petresti/petresti-4.webp" alt="Planul ansamblului" loading="lazy">
+            <img src="media/projects/petresti/petresti-2.webp" alt="" loading="lazy">
+            <img src="media/projects/petresti/petresti-3.webp" alt="" loading="lazy">
+          </div>
+          <dl class="credits">
+            <div class="fact"><dt><span class="lang-ro">Autori</span><span class="lang-en">Authors</span></dt><dd>Arh. Horațiu Răcășan<br>Arh. Anamaria Popa</dd></div>
+            <div class="fact"><dt><span class="lang-ro">Colaboratori</span><span class="lang-en">Collaborators</span></dt><dd><span class="lang-ro">Arh. Silviu Medeșan<br>Arh. Horațiu Dicoi<br>Arh. Benedek Dora<br>Peisagist Carmen Barbat</span><span class="lang-en">Arh. Silviu Medeșan<br>Arh. Horațiu Dicoi<br>Arh. Benedek Dora<br>Landscape Carmen Barbat</span></dd></div>
+            <div class="fact"><dt><span class="lang-ro">Structuri</span><span class="lang-en">Structural engineering</span></dt><dd>Prof. Dr. Ing. Dan Turda</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li data-src="media/art/plan-4d1d98e4.webp" data-id="plan">
+        <h2 class="title"><span class="lang-ro">Studiu</span><span class="lang-en">Study</span></h2>
+        <p class="category"><span class="lang-ro">Urbanism · plan desenat de mână</span><span class="lang-en">Urban planning · hand-drawn plan</span></p>
+        <div class="details">
+          <img src="media/art/plan-4d1d98e4.webp" alt="Plan, în alb pe albastru" loading="lazy">
+        </div>
+      </li>
+      <li data-src="media/projects/casa-dumitru/dumitru-1.webp" data-id="dumitru">
+        <h2 class="title">Casa Răsvan Dumitru</h2>
+        <p class="category"><span class="lang-ro">Rezidențial</span><span class="lang-en">Residential</span></p>
+        <dl class="more-facts" hidden>
+          <div class="fact"><dt><span class="lang-ro">Loc</span><span class="lang-en">Place</span></dt><dd><span class="lang-ro">Loc. Feleacu, jud. Cluj</span><span class="lang-en">Feleacu, Cluj County</span></dd></div>
+          <div class="fact"><dt><span class="lang-ro">Beneficiar</span><span class="lang-en">Client</span></dt><dd>Răzvan Dumitru</dd></div>
+          <div class="fact"><dt><span class="lang-ro">An proiectare</span><span class="lang-en">Project year</span></dt><dd>2018</dd></div>
+        </dl>
+        <div class="details">
+          <p class="lead lang-ro">Bordei de lux: pe jumătate în pământ, pe jumătate în consolă.</p>
+          <p class="lead lang-en">A luxury dugout: half in the ground, half cantilevered.</p>
+          <div class="gallery">
+            <img src="media/projects/casa-dumitru/dumitru-2.webp" alt="" loading="lazy">
+            <img src="media/projects/casa-dumitru/dumitru-3.webp" alt="" loading="lazy">
+            <img src="media/projects/casa-dumitru/dumitru-4.webp" alt="" loading="lazy">
+          </div>
+          <dl class="credits">
+            <div class="fact"><dt><span class="lang-ro">Autori</span><span class="lang-en">Authors</span></dt><dd>Arh. Horațiu Răcășan<br>Arh. Andrei Margin<br>Arh. Cezar Cîmpeanu</dd></div>
+            <div class="fact"><dt><span class="lang-ro">Structuri</span><span class="lang-en">Structural engineering</span></dt><dd>Ing. Lakatos Barna</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li data-src="media/art/crama-salicea.webp" data-id="crama-salicea">
+        <h2 class="title"><span class="lang-ro">Crama Sălicea</span><span class="lang-en">Sălicea Winery</span></h2>
+        <p class="category"><span class="lang-ro">Comercial · plan desenat de mână</span><span class="lang-en">Commercial · hand-drawn plan</span></p>
+        <div class="details">
+          <img src="media/art/crama-salicea.webp" alt="Planul cramei, în creion" loading="lazy">
+        </div>
+      </li>
+      <li data-src="media/about-5.webp" data-id="despre">
+        <h2 class="title"><span class="lang-ro">Despre studio</span><span class="lang-en">About the studio</span></h2>
+        <p class="category"><span class="lang-ro">Din 2003, Cluj-Napoca</span><span class="lang-en">Since 2003, Cluj-Napoca</span></p>
+        <div class="details">
+          <p class="lead lang-ro">Suntem un birou de arhitectură și urbanism. Pentru noi, arhitectura și urbanismul nu sunt scopuri în sine, ci instrumente: cu ele punem lucrurile împreună, căutând echilibrul locului și al oamenilor locului.</p>
+          <p class="lead lang-en">We are an architecture and urban planning studio. For us, architecture and urbanism are not ends in themselves but tools: with them we bring things together, seeking the balance of the place and of its people.</p>
+          <p class="lang-ro">Consistența și adecvarea sunt „coordonatele” după care ar trebui măsurate proiectele de arhitectură. Ceea ce facem la RAUM se subscrie acestora.</p>
+          <p class="lang-en">Consistency and appropriateness are the “coordinates” by which architecture should be measured. What we do at RAUM subscribes to them.</p>
+          <div class="gallery">
+            <img src="media/about-3.webp" alt="O pagină scrisă de mână despre arhitectură" loading="lazy">
+            <img src="media/about-1.webp" alt="" loading="lazy">
+            <img src="media/about-10.webp" alt="" loading="lazy">
+          </div>
+        </div>
+      </li>
+      <li data-src="media/art/poarta-raum.webp" data-id="contact">
+        <h2 class="title">Contact</h2>
+        <p class="category">Str. Octavian Goga 41, Cluj-Napoca</p>
+        <div class="details">
+          <dl class="contact-list">
+            <div class="item"><dt><span class="lang-ro">Adresa</span><span class="lang-en">Address</span></dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Str.+Octavian+Goga+41+Cluj-Napoca" target="_blank" rel="noopener">Str. Octavian Goga, nr. 41<br><span class="lang-ro">Cluj-Napoca, jud. Cluj, România</span><span class="lang-en">Cluj-Napoca, Cluj County, Romania</span></a></dd></div>
+            <div class="item"><dt>Email</dt><dd><a href="mailto:office@raum.ro">office@raum.ro</a></dd></div>
+            <div class="item"><dt><span class="lang-ro">Tel</span><span class="lang-en">Phone</span></dt><dd><a href="tel:+40723624272">0723 624 272</a></dd></div>
+          </dl>
+        </div>
+      </li>
+    </ol>
+
+    <div class="stage" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+
+    <dialog class="sheet" aria-labelledby="sheet-title">
+      <button type="button" class="close" aria-label="Închide">&times;</button>
+      <article class="content">
+        <h2 class="title" id="sheet-title"></h2>
+        <dl class="facts">
+          <div class="fact"><dt class="label">Categorie</dt><dd class="category"></dd></div>
+        </dl>
+        <div class="body"></div>
+      </article>
+    </dialog>
+  </main>
+
+
+  <script src="script.js"></script>
+  <script src="order-tool.js"></script>
+</body>
+</html>
