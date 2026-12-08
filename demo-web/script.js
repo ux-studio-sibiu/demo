@@ -234,3 +234,26 @@ langBtn.addEventListener("click", () => {
   roLabel.classList.toggle("is-current", !en);
   enLabel.classList.toggle("is-current", en);
 });
+
+// ---------- the reveal: the collage shows once the thumbnails on the first screen are in ----------
+// Not a fixed count: as many tiles as reach into the window (a few on a phone, twenty on a wide screen). Those load at
+// once (index.html already starts the first six, first in line), and the collage fades in when they are decoded, or
+// after REVEAL_WAIT whatever happens, so a slow connection still gets a page. Every tile, those and the later ones,
+// loses its loading shape as its own picture is ready (style.css .is-loaded).
+const REVEAL_WAIT = 1500; // ms
+// a tab opened in the background may hold decode() back until it is shown: once the bytes are in, the decode gets
+// DECODE_WAIT, then the picture counts as ready anyway
+const DECODE_WAIT = 400; // ms
+const projects = document.querySelector(".projects");
+const thumbs = [...document.querySelectorAll(".collage .card > img")];
+const ready = (img) => (img.complete ? Promise.resolve() : new Promise((done) => {
+  img.addEventListener("load", done, { once: true });
+  img.addEventListener("error", done, { once: true });
+})).then(() => Promise.race([img.decode?.().catch(() => {}), new Promise((done) => setTimeout(done, DECODE_WAIT))]));
+const firstScreen = thumbs.filter((img) => img.closest(".card").getBoundingClientRect().top < window.innerHeight);
+firstScreen.forEach((img) => { img.loading = "eager"; });
+thumbs.forEach((img) => ready(img).then(() => img.closest(".card").classList.add("is-loaded")));
+Promise.race([
+  Promise.all(firstScreen.map(ready)),
+  new Promise((done) => setTimeout(done, REVEAL_WAIT)),
+]).then(() => projects.classList.add("is-ready"));

@@ -803,8 +803,24 @@ html.has-panel {
   .project-panel .pair { grid-template-columns: 1fr; }
 }
 
-/* ---------- the page fades in, nothing moves ---------- */
-.projects { animation: page-fade 0.5s ease both; }
+/* ---------- the page fades in once the thumbnails on its first screen are in (script.js), nothing moves ----------
+   The header shows at once; the collage waits, at most REVEAL_WAIT. */
+.projects { opacity: 0; transition: opacity 0.5s ease; }
+.projects.is-ready { opacity: 1; }
+
+/* a thumbnail still loading: its tile as a soft shape in the tile's torn edge, which fades away once the picture is
+   decoded (script.js .is-loaded), so later tiles come in gently instead of popping in */
+.card:has(> img)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f1efea;
+  -webkit-mask: var(--edge) center / 100% 100% no-repeat;
+  mask: var(--edge) center / 100% 100% no-repeat;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.card.is-loaded::after { opacity: 0; }
 
 @keyframes page-fade {
   from { opacity: 0; }
@@ -830,5 +846,5 @@ html.has-panel {
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
-  .projects { animation: none; }
+  .card::after { transition: none; }
 }
