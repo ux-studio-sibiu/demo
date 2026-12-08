@@ -14,9 +14,12 @@
    is painted, holding its frame before; found, it shows whole and plays. It opens large with its sound.
 
    createWallPictures({ layer }) -> {
-     set(list)          // [{ key, item, src, label, video? }]: the pictures, replacing the last set (revealed ones stay so)
+     set(list)          // [{ key, item, src, label, video?, under? }]: the pictures, replacing the last set (revealed
+                        // ones stay so). under: a found one of the layer before, under the new paint: no video
+                        // window of its own (the new paint covers it), only its place, clickable
      place(cornersOf)   // cornersOf(entry) -> four corners, css px, or null to hide it
      hitTest(x, y)      // the topmost picture under a point, or null
+     hitAll(x, y)       // every picture under a point, the topmost first
      hint(entry)        // the shimmer on one found picture (null: none)
      reveal(key)        // one found: clickable and focusable from then on
      isRevealed(key)
@@ -168,7 +171,7 @@ export function createWallPictures({ layer }) {
     el.setAttribute('aria-label', `Open ${entry.label}`);
     // a video's window, inside its frame and mat (or its sheet of paper, torn), where it plays: seen through its
     // paint until found (paintMask), its torn edge (paper) always. win: the window as shares of the picture (main.js)
-    if (entry.video) {
+    if (entry.video && !entry.under) {
       const b = item.mount === 'plain' ? 0 : item.frame.w + item.mat.w;
       entry.win = { l: b / item.w, t: b / item.h, ww: 1 - (2 * b) / item.w, wh: 1 - (2 * b) / item.h };
       const win = document.createElement('canvas');
@@ -302,6 +305,15 @@ export function createWallPictures({ layer }) {
       if (entry.corners && pointInPolygon(entry.corners, x, y)) return entry;
     }
     return null;
+  };
+
+  api.hitAll = (x, y) => {
+    const all = [];
+    for (let i = api.entries.length - 1; i >= 0; i--) {
+      const entry = api.entries[i];
+      if (entry.corners && pointInPolygon(entry.corners, x, y)) all.push(entry);
+    }
+    return all;
   };
 
   api.hint = entry => {

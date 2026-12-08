@@ -302,7 +302,7 @@ function queueVideoMasks() {
 }
 function updateVideoMasks() {
   for (const e of wallPictures.entries) {
-    if (!e.video || !e.win || wallPictures.isRevealed(e.key)) continue;
+    if (!e.video || !e.win || e.under || wallPictures.isRevealed(e.key)) continue;
     const { mask, share } = videoMaskOf(e);
     wallPictures.paintMask(e, mask, share);
   }
@@ -694,9 +694,10 @@ stage.addEventListener('pointerdown', e => {
     zones.down([e.clientX, e.clientY], e);
     return;
   }
-  // a press on a revealed picture may be a click that opens it (decided on letting go); it paints all the same
-  const onPicture = wallPictures.hitTest(e.clientX, e.clientY);
-  press = { x: e.clientX, y: e.clientY, t: performance.now(), entry: openable(onPicture) };
+  // a press on a revealed picture may be a click that opens it (decided on letting go): it paints only once the
+  // pointer moves on (held), so a click lays nothing over it, not even on a piece of the layer before
+  const onPicture = openAt(e.clientX, e.clientY);
+  press = { x: e.clientX, y: e.clientY, t: performance.now(), entry: onPicture, held: !!onPicture };
   // With zones in the room, a stroke paints each zone it passes over, from wherever it starts (outside them it lays
   // nothing); each zone gets its artwork when the stroke first reaches it (partFor). Without zones, the one artwork
   // fitted to the window.
@@ -719,7 +720,7 @@ stage.addEventListener('pointerdown', e => {
   peopleTimer = setInterval(() => { if (drawing) revealPeople(); }, PEOPLE_EVERY);
   last = toCanvas(e);
   carry = 0;
-  scatterDab(last.x, last.y);
+  if (!press.held) scatterDab(last.x, last.y);
   queueRender();
 });
 
@@ -735,13 +736,19 @@ stage.addEventListener('pointermove', e => {
   if (!drawing) {
     // over a found picture of the wall's current layer: it lights up and takes the hand cursor (a click opens it).
     // Hidden ones, and those of a layer painted over, give nothing away.
-    const open = e.buttons ? null : openable(wallPictures.hitTest(e.clientX, e.clientY));
+    const open = e.buttons ? null : openAt(e.clientX, e.clientY);
     wallPictures.hint(open);
     stage.dataset.hover = open ? 'picture' : '';
     return;
   }
   wallPictures.hint(null);
   stage.dataset.hover = '';
+  // a press on a picture paints once it has moved past a click (from where it began)
+  if (press?.held) {
+    if (Math.hypot(e.clientX - press.x, e.clientY - press.y) < CLICK_MOVE) return;
+    press.held = false;
+    scatterDab(last.x, last.y);
+  }
   // every point the pointer passed through since the last event (coalesced), stamped at even spacing
   const points = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
   const step = Math.max(1, params.spacing * params.size * dpr);
@@ -760,8 +767,23 @@ stage.addEventListener('pointermove', e => {
   queueRender();
 });
 
-// a picture that opens on a click: found, and on its wall's current layer (not one a new layer was started over)
-const openable = entry => entry && wallPictures.isRevealed(entry.key) && entry.layer === layerNoOf(entry.zone) ? entry : null;
+// A picture that opens on a click: found, on its wall's current layer, or on the layer before as long as the new
+// layer's paint hasn't covered it at that point (a wall turns only once it is mostly painted, so two layers back is
+// painted over anyway). The topmost one that opens: a hidden piece of the new layer over it doesn't block it.
+const coveredAt = (entry, x, y) => {
+  const layer = zoneLayers.get(entry.zone.id);
+  if (!layer || !W || !H) return false;
+  const px = Math.floor(x * dpr), py = Math.floor(y * dpr);
+  if (px < 0 || py < 0 || px >= W || py >= H) return false;
+  return layer.getContext('2d').getImageData(px, py, 1, 1).data[3] > TOUCHED;
+};
+const openable = (entry, x, y) => {
+  if (!entry || !wallPictures.isRevealed(entry.key)) return null;
+  const now = layerNoOf(entry.zone);
+  if (entry.layer === now) return entry;
+  return entry.under && entry.layer === now - 1 && !coveredAt(entry, x, y) ? entry : null;
+};
+const openAt = (x, y) => wallPictures.hitAll(x, y).map(e => openable(e, x, y)).find(Boolean) ?? null;
 let press = null; // where and when the last press began, and the revealed picture under it, if any
 const endStroke = e => {
   if (params['edit-zones']) zones.up();
@@ -773,7 +795,7 @@ const endStroke = e => {
   // a press that hardly moved and let go soon, on a revealed picture: open it
   const p = press;
   press = null;
-  if (e.type === 'pointerup' && p?.entry && Math.hypot(e.clientX - p.x, e.clientY - p.y) < CLICK_MOVE && performance.now() - p.t < CLICK_TIME) {
+  if (e.type === 'pointerup' && p?.entry && Math.hypot(e.clientX - p.x, e.clientY - p.y) < CLICK_MOVE && (p.held || performance.now() - p.t < CLICK_TIME)) {
     wallPictures.open(p.entry);
     return;
   }
@@ -1514,6 +1536,11 @@ async function buildWallPictures() {
   // an upload is kept in this browser: its element shows it through the loaded picture's own address
   await Promise.all(list.map(e => loadPicture(e.item.src).then(img => { e.src = img.src; e.video = isVideo(img); }, () => {})));
   if (token !== pictureToken) return; // a later build won
+  // a turned wall's found pieces stay clickable, under the new layer's, until its paint covers them (openable)
+  const carried = wallPictures.entries
+    .filter(e => zones.zones.includes(e.zone) && e.layer === layerNoOf(e.zone) - 1 && wallPictures.isRevealed(e.key))
+    .map(({ key, zone, layer, item, src, label, video }) => ({ key, zone, layer, item, src, label, video, under: true }));
+  list.unshift(...carried);
   wallPictures.set(list);
   hasVideos = list.some(e => e.video);
   if (hasVideos) updateVideoMasks(); // nothing painted over them yet: hidden
@@ -1548,7 +1575,7 @@ function readPieces(z) {
   const r = document.body.classList.contains('panel-hidden') ? null : panel.getBoundingClientRect();
   const list = [];
   for (const e of wallPictures.entries) {
-    if (e.zone !== z || !e.corners) continue;
+    if (e.zone !== z || !e.corners || e.under) continue; // (the layer before's, carried over, don't count)
     const c = e.corners.map(([x, y]) => [x * dpr, y * dpr]); // canvas px
     const xs = c.map(p => p[0]), ys = c.map(p => p[1]);
     const x0 = Math.max(0, Math.floor(Math.min(...xs))), y0 = Math.max(0, Math.floor(Math.min(...ys)));
